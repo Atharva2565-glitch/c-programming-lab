@@ -2,7 +2,7 @@
 
 char board[3][3];
 
-// ?? Initialize Board
+// Initialize Board
 void initBoard() {
     char ch = '1';
     for(int i = 0; i < 3; i++) {
@@ -12,7 +12,7 @@ void initBoard() {
     }
 }
 
-// ?? Display Board
+// Display Board
 void displayBoard() {
     printf("\n");
     for(int i = 0; i < 3; i++) {
@@ -22,7 +22,7 @@ void displayBoard() {
     printf("\n\n");
 }
 
-// ?? Check Win
+// Check Win
 int checkWin() {
     // Rows & Columns
     for(int i = 0; i < 3; i++) {
@@ -41,7 +41,7 @@ int checkWin() {
     return 0;
 }
 
-// ?? Check Draw
+// Check Draw
 int checkDraw() {
     for(int i = 0; i < 3; i++) {
         for(int j = 0; j < 3; j++) {
@@ -59,6 +59,7 @@ int main() {
 
     do {
         initBoard();
+        player = 2; // first turn switch below picks player 1 (X)
         int gameOver = 0;
 
         while(!gameOver) {
@@ -68,7 +69,13 @@ int main() {
             mark = (player == 1) ? 'X' : 'O';
 
             printf("Player %d (%c), enter position (1-9): ", player, mark);
-            scanf("%d", &choice);
+            if (scanf("%d", &choice) != 1) {
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF) {}
+                printf("Invalid input! Try again.\n");
+                player = (player == 1) ? 2 : 1; // undo switch: same player retries
+                continue;
+            }
 
             int row = (choice - 1) / 3;
             int col = (choice - 1) % 3;
@@ -76,6 +83,7 @@ int main() {
             // Validate move
             if(choice < 1 || choice > 9 || board[row][col] == 'X' || board[row][col] == 'O') {
                 printf("Invalid move! Try again.\n");
+                player = (player == 1) ? 2 : 1; // undo switch: same player retries
                 continue;
             }
 
